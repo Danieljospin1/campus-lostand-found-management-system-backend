@@ -1,15 +1,15 @@
 package rw.auca.campus_lostand_found_management_system.service;
 
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
+
 import rw.auca.campus_lostand_found_management_system.domain.Handover;
 import rw.auca.campus_lostand_found_management_system.domain.ReportStatus;
 import rw.auca.campus_lostand_found_management_system.repository.HandoverRepository;
 import rw.auca.campus_lostand_found_management_system.repository.ItemReportRepository;
-
-import java.time.LocalDate;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
 
 @Service
 public class HandoverService {
@@ -46,5 +46,15 @@ public class HandoverService {
     public List<Handover> getHandoversByCampusMember(String campusId) {
         return handoverRepository.findByCampusMemberCampusId(campusId);
     }
+    public String deleteHandover(UUID id) {
+
+    if (!handoverRepository.existsById(id)) {
+        return "The handover with that id does not exist";
+    }
+
+    handoverRepository.deleteById(id);
+
+    return "Handover deleted successfully";
+}
 
 }
